@@ -1,0 +1,26 @@
+{
+  "name": "testes-software",
+  "version": "1.0.0",
+  "description": "Suíte de testes automatizados (Cypress + JavaScript) do sistema Laboratório IQA",
+  "scripts": {
+    "cy:open": "cypress open",
+    "test": "cypress run",
+    "test:render": "cypress run --config baseUrl=https://laboratorio-iqa.onrender.com",
+    "test:docker": "docker run --rm --network host -v \"$PWD\":/e2e -w /e2e cypress/included:16.4.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JefersonPierre/testes-software.git"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/JefersonPierre/testes-software/issues"
+  },
+  "homepage": "https://github.com/JefersonPierre/testes-software#readme",
+  "devDependencies": {
+    "cypress": "^16.4.0",
+    "cypress-mochawesome-reporter": "^5.0.0"
+  },
+  "private": true
+}

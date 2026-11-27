@@ -1,0 +1,260 @@
+[STARTED] [18:41:29]  Verifying Cypress can run /root/.cache/Cypress/16.4.0/Cypress
+[COMPLETED] [18:41:29]  Verified Cypress!       /root/.cache/Cypress/16.4.0/Cypress
+
+====================================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        16.4.0                                                                         │
+  │ Browser:        Electron 150 (headless) (deprecated)                                           │
+  │ Node Version:   v26.13.1 (/usr/local/bin/node)                                                 │
+  │ Specs:          5 found (01-autenticacao.cy.js, 02-controle-acesso.cy.js, 03-clientes.cy.js, 0 │
+  │                 4-orcamentos.cy.js, 05-verificacao-laudo.cy.js)                                │
+  │ Searched:       cypress**/*.cy.js                                                              │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+Warning: The Electron browser is deprecated as a test browser and will be removed in a future version of Cypress.
+
+Switch to Chrome or another installed browser to avoid a breaking change when you upgrade.
+
+Read more about supported browsers: https://on.cypress.io/launching-browsers
+
+Remove output folder /e2e/relatorios/html
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  01-autenticacao.cy.js                                                           (1 of 5)
+
+
+  MOD01 – Autenticação
+    ✓ CT01 [positivo] entra com credenciais válidas e encerra a sessão ao sair
+    CT02 [negativo] recusa credenciais inválidas
+      ✓ e-mail com formato inválido – validação de formato do e-mail (UC01)
+      ✓ usuário inexistente – mensagem genérica, sem revelar se o e-mail existe (RN09)
+    CT03 [negativo] bloqueia o acesso após 5 senhas incorretas (RN09)
+      1) avisa a tentativa atual, bloqueia na quinta e mantém o bloqueio na sexta
+
+
+  3 passing (15s)
+  1 failing
+
+  1) MOD01 – Autenticação
+       CT03 [negativo] bloqueia o acesso após 5 senhas incorretas (RN09)
+         avisa a tentativa atual, bloqueia na quinta e mantém o bloqueio na sexta:
+     AssertionError: Timed out retrying after 10000ms: Expected to find element: `.alerta-erro[role="alert"]`, but never found it.
+      at Context.eval (webpack://testes-software/./cypress/e2e/01-autenticacao.cy.js:76:29)
+
+
+
+[mochawesome] Report JSON saved to /e2e/relatorios/html/.jsons/mochawesome.json
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        4                                                                                │
+  │ Passing:      3                                                                                │
+  │ Failing:      1                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  1                                                                                │
+  │ Video:        true                                                                             │
+  │ Duration:     14 seconds                                                                       │
+  │ Spec Ran:     01-autenticacao.cy.js                                                            │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  /e2e/relatorios/screenshots/01-autenticacao.cy.js/MOD01 – Autenticação -- CT03 [     (1280x720)
+     negativo] bloqueia o acesso após 5 senhas incorretas (RN09) -- avisa a tentativa               
+      atual, bloqueia na quinta e mantém o bloqueio na sexta (failed).png                           
+
+
+  (Video)
+
+  -  Video output: /e2e/relatorios/videos/01-autenticacao.cy.js.mp4
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  02-controle-acesso.cy.js                                                        (2 of 5)
+
+
+  MOD07 – Controle de acesso por perfil
+    ✓ CT04b [positivo] perfil com permissão acessa a mesma área
+    CT04 [negativo] perfil sem permissão recebe "Acesso negado"
+      ✓ coletor não acessa orçamentos (/orcamentos)
+      ✓ coletor consulta, mas não cadastra clientes (/clientes/create)
+      ✓ analista não administra usuários (/usuarios)
+      ✓ recepção consulta, mas não altera o catálogo (/catalogo/parametros/create)
+
+
+  5 passing (3s)
+
+[mochawesome] Report JSON saved to /e2e/relatorios/html/.jsons/mochawesome_001.json
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        5                                                                                │
+  │ Passing:      5                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        true                                                                             │
+  │ Duration:     3 seconds                                                                        │
+  │ Spec Ran:     02-controle-acesso.cy.js                                                         │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Video)
+
+  -  Video output: /e2e/relatorios/videos/02-controle-acesso.cy.js.mp4
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  03-clientes.cy.js                                                               (3 of 5)
+
+
+  MOD02 – Cadastro de clientes
+    ✓ CT05 [positivo] cadastra pessoa jurídica com o endereço preenchido pelo CEP
+    ✓ CT06 [negativo] recusa CNPJ com dígito verificador inválido (RN01)
+    ✓ CT07 [negativo] recusa CNPJ já cadastrado e oferece abrir o cliente existente (RN01)
+
+
+  3 passing (4s)
+
+[mochawesome] Report JSON saved to /e2e/relatorios/html/.jsons/mochawesome_002.json
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        3                                                                                │
+  │ Passing:      3                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        true                                                                             │
+  │ Duration:     3 seconds                                                                        │
+  │ Spec Ran:     03-clientes.cy.js                                                                │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Video)
+
+  -  Video output: /e2e/relatorios/videos/03-clientes.cy.js.mp4
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  04-orcamentos.cy.js                                                             (4 of 5)
+
+
+  MOD05 – Elaboração de orçamentos
+    ✓ CT08 [positivo] calcula itens, taxa, desconto e total (RN13) e salva o rascunho
+    ✓ CT09 [negativo] avisa e recusa desconto acima do máximo permitido (RN14)
+
+
+  2 passing (4s)
+
+[mochawesome] Report JSON saved to /e2e/relatorios/html/.jsons/mochawesome_003.json
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        2                                                                                │
+  │ Passing:      2                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        true                                                                             │
+  │ Duration:     3 seconds                                                                        │
+  │ Spec Ran:     04-orcamentos.cy.js                                                              │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Video)
+
+  -  Video output: /e2e/relatorios/videos/04-orcamentos.cy.js.mp4
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  05-verificacao-laudo.cy.js                                                      (5 of 5)
+
+
+  MOD14 – Verificação pública de laudos
+    ✓ CT10 [positivo] confirma que o laudo é autêntico sem exibir os resultados
+    ✓ CT11 [negativo] informa quando o código não corresponde a nenhum laudo
+
+
+  2 passing (881ms)
+
+[mochawesome] Report JSON saved to /e2e/relatorios/html/.jsons/mochawesome_004.json
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        2                                                                                │
+  │ Passing:      2                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        true                                                                             │
+  │ Duration:     0 seconds                                                                        │
+  │ Spec Ran:     05-verificacao-laudo.cy.js                                                       │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Video)
+
+  -  Video output: /e2e/relatorios/videos/05-verificacao-laudo.cy.js.mp4
+
+Start generate report process
+Read and merge jsons from "/e2e/relatorios/html/.jsons"
+Copy media folder from "/e2e/relatorios/videos" to "/e2e/relatorios/html/videos"
+Enhance report
+Create HTML report
+HTML report successfully created!
+/e2e/relatorios/html/index.html
+
+====================================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✖  01-autenticacao.cy.js                    00:14        4        3        1        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  02-controle-acesso.cy.js                 00:03        5        5        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  03-clientes.cy.js                        00:03        3        3        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  04-orcamentos.cy.js                      00:03        2        2        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  05-verificacao-laudo.cy.js               883ms        2        2        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✖  1 of 5 failed (20%)                      00:26       16       15        1        -        -  
+
+----------------------------------------------------------------------------------------------------
+
+  Debug faster with full visibility.
+
+  Record to Cypress Cloud and get instant access to full test details and replays.
+  Inspect the DOM, network events, and console logs exactly as they ran in CI.
+
+  >> https://on.cypress.io/cloud-get-started
+
+----------------------------------------------------------------------------------------------------

@@ -1,0 +1,16 @@
+[
+  {
+    "caso": "e-mail com formato inválido",
+    "regra": "validação de formato do e-mail (UC01)",
+    "email": "admin-sem-arroba",
+    "senha": "qualquer",
+    "mensagem": "Informe um e-mail válido."
+  },
+  {
+    "caso": "usuário inexistente",
+    "regra": "mensagem genérica, sem revelar se o e-mail existe (RN09)",
+    "email": "nao.existe@laboratorio.local",
+    "senha": "Admin12345",
+    "mensagem": "E-mail ou senha incorretos."
+  }
+]

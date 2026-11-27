@@ -1,0 +1,7 @@
+node_modules/
+relatorios/videos/
+relatorios/screenshots/
+relatorios/html/.jsons/
+relatorios-console.log
+cypress/downloads/
+cypress.env.json

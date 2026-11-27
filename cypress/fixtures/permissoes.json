@@ -1,0 +1,6 @@
+[
+  { "perfil": "coletor",  "rota": "/orcamentos",                 "descricao": "coletor não acessa orçamentos" },
+  { "perfil": "coletor",  "rota": "/clientes/create",            "descricao": "coletor consulta, mas não cadastra clientes" },
+  { "perfil": "analista", "rota": "/usuarios",                   "descricao": "analista não administra usuários" },
+  { "perfil": "recepcao", "rota": "/catalogo/parametros/create", "descricao": "recepção consulta, mas não altera o catálogo" }
+]

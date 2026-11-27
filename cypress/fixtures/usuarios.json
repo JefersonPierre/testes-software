@@ -1,0 +1,6 @@
+{
+  "admin":     { "email": "admin@laboratorio.local",    "perfil": "Administrador" },
+  "recepcao":  { "email": "recepcao@laboratorio.local", "perfil": "Recepção" },
+  "coletor":   { "email": "coletor@laboratorio.local",  "perfil": "Coletor" },
+  "analista":  { "email": "analista@laboratorio.local", "perfil": "Analista" }
+}
