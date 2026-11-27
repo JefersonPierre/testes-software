@@ -5,7 +5,9 @@
   "scripts": {
     "cy:open": "cypress open",
     "test": "cypress run",
-    "test:render": "cypress run --config baseUrl=https://laboratorio-iqa.onrender.com",
+    "test:headed": "cypress run --headed",
+    "test:local": "cypress run --config baseUrl=http://localhost:8000",
+    "test:render": "cypress run",
     "test:docker": "docker run --rm --network host -v \"$PWD\":/e2e -w /e2e cypress/included:16.4.0"
   },
   "repository": {

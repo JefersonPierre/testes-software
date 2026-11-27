@@ -1,7 +1,7 @@
 const { defineConfig } = require('cypress');
 
-// Endereço do sistema sob teste. Padrão: cópia local (php artisan serve).
-// Para rodar contra a publicação: npx cypress run --config baseUrl=https://laboratorio-iqa.onrender.com
+// Endereço do sistema sob teste. Padrão: o sistema publicado no Render.
+// Para rodar contra uma cópia local (php artisan serve): npm run test:local
 module.exports = defineConfig({
   reporter: 'cypress-mochawesome-reporter',
   reporterOptions: {
@@ -21,7 +21,7 @@ module.exports = defineConfig({
   defaultCommandTimeout: 10000,
   retries: { runMode: 0, openMode: 0 },
   e2e: {
-    baseUrl: 'http://localhost:8000',
+    baseUrl: 'https://laboratorio-iqa.onrender.com',
     specPattern: 'cypress/e2e/**/*.cy.js',
     setupNodeEvents(on, config) {
       require('cypress-mochawesome-reporter/plugin')(on);

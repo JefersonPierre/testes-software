@@ -102,20 +102,35 @@ docs/evidencias/               saída do terminal, captura do relatório e da fa
 
 ## 4. Como executar
 
-Pré-requisitos: Node 18+ e o sistema rodando (local ou publicado). Usuários de exemplo do sistema
-(`admin@`, `recepcao@`, `coletor@`, `analista@laboratorio.local`, senha `Admin12345`).
+Os testes acessam o sistema publicado em https://laboratorio-iqa.onrender.com. **Não é preciso baixar nem
+instalar o sistema (mvpii)**: basta este repositório.
 
-```bash
-npm install
-npx cypress open                 # modo interativo
-npm test                         # todos os testes contra http://localhost:8000
-npm run test:render              # contra https://laboratorio-iqa.onrender.com
-```
+Pré-requisito: [Node.js](https://nodejs.org) 18 ou mais novo. O Git é opcional (dá para baixar o ZIP em
+**Code → Download ZIP**) e o Chrome também (o Cypress traz o navegador Electron).
 
-Outra senha: `CYPRESS_SENHA_PADRAO=minhaSenha npm test`.
-Sem instalar o Cypress (só Docker): `npm run test:docker`.
+1. Baixe o projeto e instale as dependências (na primeira vez o Cypress é baixado, uns 3 minutos):
+   ```bash
+   git clone https://github.com/JefersonPierre/testes-software.git
+   cd testes-software
+   npm install
+   ```
+2. Abra https://laboratorio-iqa.onrender.com/login no navegador e espere carregar. O Render desliga o site quando
+   fica parado, e a primeira visita pode levar até 1 minuto.
+3. Rode os testes:
 
-O relatório fica em `relatorios/html/index.html`.
+| Comando | O que faz |
+| --- | --- |
+| `npm test` | Roda todos os testes sem janela e gera o relatório em `relatorios/html/index.html` |
+| `npm run test:headed` | Roda todos os testes com o navegador visível na tela |
+| `npm run cy:open` | Modo interativo: escolha **E2E Testing**, o navegador e clique em cada arquivo para ver passo a passo |
+| `npm run test:local` | Roda contra uma cópia local do sistema em `http://localhost:8000` |
+
+Cuidados:
+- O servidor aceita no máximo 20 logins por minuto. Entre duas execuções completas seguidas, espere 1 minuto.
+- Os testes usam os usuários de exemplo (`admin@`, `recepcao@`, `coletor@` e `analista@laboratorio.local`, senha
+  `Admin12345`). Outra senha: `CYPRESS_SENHA_PADRAO=minhaSenha npm test`.
+- Só quer ver o resultado? O relatório HTML e os vídeos já estão em `relatorios/html` (baixe o repositório e abra
+  o `index.html` no navegador).
 
 **Ambiente da execução final:** cópia local do sistema (mesmo código da publicação, banco SQLite recriado com
 `php artisan migrate:fresh --seed`), servida em `http://localhost:8000`, com o Cypress 16.4.0 na imagem Docker
